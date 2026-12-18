@@ -119,10 +119,6 @@ if [[ -z "$TEXT" ]]; then
     exit 1
 fi
 
-if [[ -t 0 && -t 1 ]] || [[ $TERM != "linux" ]]; then
-    clear
-fi
-
 BEGIN_TEXT=${BEGIN_TEXT:-}
 SEPARATOR=${SEPARATOR:-" -- "}
 LEN="$(wc -L <<< "$TEXT")"
@@ -141,13 +137,14 @@ scroll_text="${TEXT}${SEPARATOR}${TEXT}"
 PERIOD="$(wc -L <<< "${TEXT}${SEPARATOR}")"
 
 while :; do
-    if [[ -t 0 && -t 1 ]] || [[ $TERM != "linux" ]]; then
-        printf "\033[0;0f"
-    fi
-
     substring="$(cslice "$scroll_text" "$INDEX" "$MAXLEN")" || exit 1
 
-    printf "%s %s %s\n" "$BEGIN_TEXT" "$substring" "$END_TEXT"
+    if [[ -t 0 && -t 1 ]] || [[ $TERM != "linux" ]]; then
+        printf "\r%s %s %s" "$BEGIN_TEXT" "$substring" "$END_TEXT"
+    else
+        printf "%s %s %s\n" "$BEGIN_TEXT" "$substring" "$END_TEXT"
+    fi
+
     sleep "$DELAY"
 
     ((INDEX++))
