@@ -14,7 +14,7 @@
 
 ## Dependencies
 
-bash
+bash, coreutils, [cslice](https://github.com/teegre/cslice)
 
 ## Install
 
@@ -46,4 +46,3 @@ Then:
 *  -e fixed text at the end.
 *  -s separator between start and end of scrolling text (default is " -- ").
 *  -t text to scroll.
-
