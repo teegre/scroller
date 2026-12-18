@@ -123,8 +123,6 @@ if [[ -t 0 && -t 1 ]] || [[ $TERM != "linux" ]]; then
     clear
 fi
 
-if (command )
-
 BEGIN_TEXT=${BEGIN_TEXT:-}
 SEPARATOR=${SEPARATOR:-" -- "}
 LEN="$(wc -L <<< "$TEXT")"
